@@ -12,7 +12,7 @@ export default function NotFound() {
           </div>
 
           <p className="mt-4 text-sm text-gray-600">
-            Did you forget to add the page to the router?
+            Access denied or page not found. Contact the security operations team.
           </p>
         </CardContent>
       </Card>

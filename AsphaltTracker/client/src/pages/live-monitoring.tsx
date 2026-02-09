@@ -162,7 +162,7 @@ export default function LiveMonitoring() {
     const mockIncidents: LiveIncident[] = Array.from({ length: 50 }, (_, i) => {
       const truck = mockTrucks[Math.floor(Math.random() * mockTrucks.length)];
       const camera = truck.cameras[Math.floor(Math.random() * truck.cameras.length)];
-      const incidentTypes = ['drowsiness', 'phone_usage', 'seatbelt_violation', 'harsh_braking', 'smoking'];
+      const incidentTypes = ['unauthorized_access', 'tailgating', 'zone_breach', 'ppe_violation', 'unregistered_person'];
       const incidentType = incidentTypes[Math.floor(Math.random() * incidentTypes.length)];
       
       return {
@@ -276,8 +276,8 @@ export default function LiveMonitoring() {
       {/* Header */}
       <div className="flex justify-between items-center">
         <div>
-          <h1 className="text-3xl font-bold">Live Monitoring</h1>
-          <p className="text-muted-foreground">Real-time surveillance of 400+ cameras across 100 trucks</p>
+          <h1 className="text-3xl font-bold">Live Security Monitoring</h1>
+          <p className="text-muted-foreground">Real-time CCTV surveillance across data center security zones</p>
         </div>
         
         <div className="flex items-center gap-4">
@@ -306,7 +306,7 @@ export default function LiveMonitoring() {
           <CardContent className="p-4">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm text-muted-foreground">Total Trucks</p>
+                <p className="text-sm text-muted-foreground">Total Zones</p>
                 <p className="text-2xl font-bold">{stats.totalTrucks}</p>
               </div>
               <Truck className="h-8 w-8 text-blue-500" />
@@ -318,7 +318,7 @@ export default function LiveMonitoring() {
           <CardContent className="p-4">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm text-muted-foreground">Active Trucks</p>
+                <p className="text-sm text-muted-foreground">Active Zones</p>
                 <p className="text-2xl font-bold text-green-600">{stats.activeTrucks}</p>
               </div>
               <Activity className="h-8 w-8 text-green-500" />
@@ -366,7 +366,7 @@ export default function LiveMonitoring() {
           <CardContent className="p-4">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm text-muted-foreground">Avg KPI Score</p>
+                <p className="text-sm text-muted-foreground">Avg Compliance</p>
                 <p className="text-2xl font-bold">{stats.averageKpiScore.toFixed(1)}</p>
               </div>
               <TrendingUp className="h-8 w-8 text-blue-500" />
@@ -402,11 +402,11 @@ export default function LiveMonitoring() {
       {/* Main Content */}
       <Tabs defaultValue="fleet-view" className="w-full">
         <TabsList className="grid w-full grid-cols-5">
-          <TabsTrigger value="fleet-view">Fleet Overview</TabsTrigger>
+          <TabsTrigger value="fleet-view">Zone Overview</TabsTrigger>
           <TabsTrigger value="streaming">Live Streaming</TabsTrigger>
           <TabsTrigger value="camera-matrix">Camera Matrix</TabsTrigger>
           <TabsTrigger value="incidents">Live Incidents</TabsTrigger>
-          <TabsTrigger value="truck-detail">Truck Detail</TabsTrigger>
+          <TabsTrigger value="truck-detail">Zone Detail</TabsTrigger>
         </TabsList>
 
         {/* Fleet Overview */}
@@ -415,7 +415,7 @@ export default function LiveMonitoring() {
             <div className="flex items-center gap-2">
               <Search className="h-4 w-4" />
               <Input
-                placeholder="Search trucks or drivers..."
+                placeholder="Search zones or contractors..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 className="w-64"
@@ -482,12 +482,12 @@ export default function LiveMonitoring() {
                     <CardContent>
                       <div className="space-y-3">
                         <div className="flex justify-between text-sm">
-                          <span>KPI Score:</span>
+                          <span>Compliance:</span>
                           <span className="font-medium">{truck.kpiScore.toFixed(1)}</span>
                         </div>
                         
                         <div className="flex justify-between text-sm">
-                          <span>Speed:</span>
+                          <span>Cameras:</span>
                           <span>{truck.speed.toFixed(0)} mph</span>
                         </div>
 
@@ -554,7 +554,7 @@ export default function LiveMonitoring() {
 
                         <div className="flex items-center gap-6 text-sm">
                           <div className="text-center">
-                            <p className="text-muted-foreground">KPI Score</p>
+                            <p className="text-muted-foreground">Compliance</p>
                             <p className="font-medium">{truck.kpiScore.toFixed(1)}</p>
                           </div>
                           
@@ -852,7 +852,7 @@ export default function LiveMonitoring() {
                   <CardContent>
                     <div className="space-y-4">
                       <div className="flex justify-between">
-                        <span>KPI Score:</span>
+                        <span>Compliance:</span>
                         <span className="font-medium">{selectedTruck.kpiScore.toFixed(1)}/100</span>
                       </div>
                       <div className="flex justify-between">
@@ -915,9 +915,9 @@ export default function LiveMonitoring() {
           ) : (
             <div className="flex items-center justify-center h-[400px]">
               <div className="text-center">
-                <Truck className="h-16 w-16 mx-auto mb-4 text-gray-400" />
-                <h3 className="text-lg font-medium mb-2">No Truck Selected</h3>
-                <p className="text-muted-foreground">Select a truck from the Fleet Overview to view details</p>
+                <Camera className="h-16 w-16 mx-auto mb-4 text-gray-400" />
+                <h3 className="text-lg font-medium mb-2">No Zone Selected</h3>
+                <p className="text-muted-foreground">Select a zone from the Zone Overview to view details</p>
               </div>
             </div>
           )}

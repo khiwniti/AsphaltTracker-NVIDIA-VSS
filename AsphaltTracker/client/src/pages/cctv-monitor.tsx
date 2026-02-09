@@ -61,17 +61,17 @@ export default function CCTVMonitor() {
           addLog(
             lastMessage.data.status === 'online' ? 'success' : 'error',
             `Camera ${lastMessage.data.position} ${lastMessage.data.status}`,
-            `Truck ${lastMessage.data.truckId}`
+            `Zone ${lastMessage.data.truckId}`
           );
           break;
         case 'alert_created':
           addLog('warning', lastMessage.data.description, 'System Alert');
           break;
         case 'recording_started':
-          addLog('info', `Recording started on ${lastMessage.data.position} camera`, `Truck ${lastMessage.data.truckId}`);
+          addLog('info', `Recording started on ${lastMessage.data.position} camera`, `Zone ${lastMessage.data.truckId}`);
           break;
         case 'recording_stopped':
-          addLog('info', `Recording stopped on ${lastMessage.data.position} camera`, `Truck ${lastMessage.data.truckId}`);
+          addLog('info', `Recording stopped on ${lastMessage.data.position} camera`, `Zone ${lastMessage.data.truckId}`);
           break;
         default:
           addLog('info', `${lastMessage.type}: ${JSON.stringify(lastMessage.data)}`, 'WebSocket');
@@ -95,7 +95,7 @@ export default function CCTVMonitor() {
         addLog(
           camera.status === 'online' ? 'success' : 'warning',
           `${camera.position} camera is ${camera.status}`,
-          `Truck ${selectedTruck}`
+          `Zone ${selectedTruck}`
         );
       });
     }
@@ -103,7 +103,7 @@ export default function CCTVMonitor() {
 
   // Initial system log
   useEffect(() => {
-    addLog('info', 'CCTV Monitor initialized', 'System');
+    addLog('info', 'Security CCTV System initialized', 'System');
   }, []);
 
   const toggleMute = (cameraId: string) => {
@@ -131,9 +131,9 @@ export default function CCTVMonitor() {
   if (isLoading) {
     return (
       <div className="min-h-screen bg-background">
-        <Header 
-          title="CCTV Monitor" 
-          subtitle="Live camera feeds from all trucks"
+        <Header
+          title="CCTV Monitor"
+          subtitle="Data center CCTV surveillance system"
         />
         <div className="p-6">
           <div className="flex justify-between items-center mb-6">
@@ -157,9 +157,9 @@ export default function CCTVMonitor() {
 
   return (
     <div className="min-h-screen bg-background">
-      <Header 
-        title="CCTV Monitor" 
-        subtitle="Live camera feeds from all trucks"
+      <Header
+        title="CCTV Monitor"
+        subtitle="Data center CCTV surveillance system"
       />
       
       <div className="p-6 space-y-6">
@@ -167,7 +167,7 @@ export default function CCTVMonitor() {
           <div className="flex items-center space-x-4">
             <Select value={selectedTruck} onValueChange={setSelectedTruck}>
               <SelectTrigger className="w-48">
-                <SelectValue placeholder="Select truck" />
+                <SelectValue placeholder="Select zone" />
               </SelectTrigger>
               <SelectContent>
                 {Array.isArray(trucks) && trucks.map((truck: any) => (

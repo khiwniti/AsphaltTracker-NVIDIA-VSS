@@ -46,7 +46,7 @@ export default function Header({ title, subtitle }: HeaderProps) {
         <div className="flex items-center space-x-4">
           <div className="flex items-center space-x-2 text-green-500">
             <div className="w-2 h-2 bg-green-500 rounded-full" />
-            <span className="text-sm">System Online</span>
+            <span className="text-sm">SecureWatch Online</span>
           </div>
           <div className="flex items-center space-x-2 bg-muted px-3 py-2 rounded-lg">
             <Clock className="text-muted-foreground" size={16} />

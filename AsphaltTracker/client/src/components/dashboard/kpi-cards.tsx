@@ -1,5 +1,5 @@
 import { Card, CardContent } from "@/components/ui/card";
-import { Truck, AlertTriangle, UserCheck, Bell, LucideIcon } from "lucide-react";
+import { Camera, AlertTriangle, UserCheck, Shield, LucideIcon } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import { Skeleton } from "@/components/ui/skeleton";
 import type { DashboardStats } from "@/lib/api-types";
@@ -81,34 +81,34 @@ export default function KPICards() {
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
       <KPICard
-        title="Active Trucks"
+        title="Online Cameras"
         value={(stats?.activeTrucks ?? 0).toString()}
-        icon={Truck}
-        trend="+2.3% from yesterday"
+        icon={Camera}
+        trend="+3 since last shift"
         trendDirection="up"
         color="success"
       />
       <KPICard
-        title="Offline Trucks"
+        title="Offline Cameras"
         value={(stats?.offlineTrucks ?? 0).toString()}
         icon={AlertTriangle}
-        trend="-1.2% from yesterday"
+        trend="-2 since last shift"
         trendDirection="down"
         color="error"
       />
       <KPICard
-        title="Active Drivers"
+        title="Active Contractors"
         value={(stats?.activeDrivers ?? 0).toString()}
         icon={UserCheck}
-        trend="+0.8% from yesterday"
+        trend="On-site today"
         trendDirection="up"
         color="info"
       />
       <KPICard
-        title="Alerts Today"
+        title="Security Alerts"
         value={(stats?.todayAlerts ?? 0).toString()}
-        icon={Bell}
-        trend="-15.4% from yesterday"
+        icon={Shield}
+        trend="Last 24 hours"
         trendDirection="down"
         color="warning"
       />

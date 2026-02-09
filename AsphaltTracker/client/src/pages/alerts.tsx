@@ -16,6 +16,8 @@ const alertIcons = {
   geofence_violation: Shield,
   camera_offline: Camera,
   fraud_detection: AlertTriangle,
+  unauthorized_access: Shield,
+  zone_breach: Shield,
 };
 
 const alertColors = {
@@ -87,7 +89,7 @@ export default function Alerts() {
       <div className="min-h-screen bg-background">
         <Header 
           title="Alerts" 
-          subtitle="Monitor and manage security and operational alerts"
+          subtitle="Monitor and manage data center security incidents"
         />
         <div className="p-6">
           <div className="flex justify-between items-center mb-6">
@@ -121,7 +123,7 @@ export default function Alerts() {
     <div className="min-h-screen bg-background">
       <Header 
         title="Alerts" 
-        subtitle="Monitor and manage security and operational alerts"
+        subtitle="Monitor and manage data center security incidents"
       />
       
       <div className="p-6 space-y-6">
@@ -260,7 +262,7 @@ export default function Alerts() {
                           </div>
                           {alert.truckId && (
                             <div className="flex items-center space-x-1">
-                              <span>Truck: TRK-{String(alert.truckId).padStart(3, '0')}</span>
+                              <span>Zone: SEC-{String(alert.truckId).padStart(3, '0')}</span>
                             </div>
                           )}
                         </div>

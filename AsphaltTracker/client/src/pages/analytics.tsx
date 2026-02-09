@@ -6,7 +6,7 @@ export default function Analytics() {
     <div className="min-h-screen bg-background">
       <Header 
         title="Analytics" 
-        subtitle="Comprehensive reporting and predictive insights"
+        subtitle="Security operations reporting and predictive threat analysis"
       />
       <AnalyticsDashboard />
     </div>

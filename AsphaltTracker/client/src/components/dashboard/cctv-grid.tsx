@@ -21,7 +21,7 @@ export default function CCTVGrid() {
 
   const isLoading = trucksLoading || camerasLoading;
 
-  const cameraPositions = ['front', 'back', 'left', 'right'];
+  const cameraPositions = ['Entrance', 'Exit', 'Corridor A', 'Corridor B'];
 
   if (isLoading) {
     return (
@@ -29,10 +29,10 @@ export default function CCTVGrid() {
         <CardHeader>
           <div className="flex items-center justify-between">
             <div>
-              <CardTitle>CCTV Monitor</CardTitle>
-              <p className="text-muted-foreground text-sm">Live feeds from truck cameras</p>
+              <CardTitle>CCTV Live Feeds</CardTitle>
+              <p className="text-muted-foreground text-sm">Data center camera feeds</p>
             </div>
-            <Skeleton className="w-32 h-10" />
+            <Skeleton className="w-40 h-10" />
           </div>
         </CardHeader>
         <CardContent>
@@ -51,12 +51,12 @@ export default function CCTVGrid() {
       <CardHeader>
         <div className="flex items-center justify-between">
           <div>
-            <CardTitle>CCTV Monitor</CardTitle>
-            <p className="text-muted-foreground text-sm">Live feeds from truck cameras</p>
+            <CardTitle>CCTV Live Feeds</CardTitle>
+            <p className="text-muted-foreground text-sm">Data center camera feeds</p>
           </div>
           <Select value={selectedTruck} onValueChange={setSelectedTruck}>
-            <SelectTrigger className="w-32">
-              <SelectValue placeholder="Select truck" />
+            <SelectTrigger className="w-40">
+              <SelectValue placeholder="Select zone" />
             </SelectTrigger>
             <SelectContent>
               {trucks?.map((truck: any) => (
@@ -84,7 +84,7 @@ export default function CCTVGrid() {
                   )}
                 </div>
                 <div className="absolute bottom-2 left-2 bg-black/50 px-2 py-1 rounded text-xs text-white">
-                  {position.charAt(0).toUpperCase() + position.slice(1)} Camera
+                  {position}
                 </div>
                 <div className="absolute top-2 right-2 flex items-center space-x-1">
                   <div className={`w-2 h-2 rounded-full ${isOnline ? 'bg-green-500' : 'bg-red-500'}`} />

@@ -6,22 +6,22 @@ import { Button } from "@/components/ui/button";
 import { Search, Eye, Video } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import { Skeleton } from "@/components/ui/skeleton";
-import TruckCard from "@/components/ui/truck-card";
+import ZoneCard from "@/components/ui/zone-card";
 import type { Truck } from "@/lib/api-types";
 
 export default function FleetGrid() {
   const [searchTerm, setSearchTerm] = useState("");
   const [statusFilter, setStatusFilter] = useState("all");
 
-  const { data: trucks, isLoading } = useQuery<Truck[]>({
+  const { data: zones, isLoading } = useQuery<Truck[]>({
     queryKey: ['/api/trucks'],
     refetchInterval: 10000,
   });
 
-  const filteredTrucks = (trucks || []).filter((truck: Truck) => {
-    const matchesSearch = truck.truckNumber.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                         truck.location?.toLowerCase().includes(searchTerm.toLowerCase());
-    const matchesStatus = statusFilter === "all" || truck.status === statusFilter;
+  const filteredZones = (zones || []).filter((zone: Truck) => {
+    const matchesSearch = zone.truckNumber.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                         zone.location?.toLowerCase().includes(searchTerm.toLowerCase());
+    const matchesStatus = statusFilter === "all" || zone.status === statusFilter;
     return matchesSearch && matchesStatus;
   });
 
@@ -31,8 +31,8 @@ export default function FleetGrid() {
         <CardHeader>
           <div className="flex items-center justify-between">
             <div>
-              <CardTitle>Fleet Status</CardTitle>
-              <p className="text-muted-foreground text-sm">Overview of all trucks</p>
+              <CardTitle>Monitoring Points</CardTitle>
+              <p className="text-muted-foreground text-sm">Data center security camera zones</p>
             </div>
             <div className="flex items-center space-x-4">
               <Skeleton className="w-64 h-10" />
@@ -56,14 +56,14 @@ export default function FleetGrid() {
       <CardHeader>
         <div className="flex items-center justify-between">
           <div>
-            <CardTitle>Fleet Status</CardTitle>
-            <p className="text-muted-foreground text-sm">Overview of all trucks</p>
+            <CardTitle>Monitoring Points</CardTitle>
+            <p className="text-muted-foreground text-sm">Data center security camera zones</p>
           </div>
           <div className="flex items-center space-x-4">
             <div className="relative">
               <Input
                 type="text"
-                placeholder="Search trucks..."
+                placeholder="Search zones..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 className="pl-10 w-64"
@@ -87,13 +87,13 @@ export default function FleetGrid() {
       </CardHeader>
       <CardContent>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-          {filteredTrucks.map((truck: Truck) => (
-            <TruckCard key={truck.id} truck={truck} />
+          {filteredZones.map((zone: Truck) => (
+            <ZoneCard key={zone.id} zone={zone} />
           ))}
         </div>
         <div className="mt-6 flex items-center justify-between">
           <p className="text-sm text-muted-foreground">
-            Showing {filteredTrucks.length} of {(trucks || []).length} trucks
+            Showing {filteredZones.length} of {(zones || []).length} monitoring points
           </p>
           <div className="flex items-center space-x-2">
             <Button variant="outline" size="sm">

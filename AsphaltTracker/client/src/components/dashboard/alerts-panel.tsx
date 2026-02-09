@@ -1,6 +1,6 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { AlertTriangle, Shield, Camera, Clock } from "lucide-react";
+import { AlertTriangle, Shield, Camera, Clock, Lock, UserX } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/utils";
@@ -10,6 +10,8 @@ const alertIcons = {
   geofence_violation: Shield,
   camera_offline: Camera,
   fraud_detection: AlertTriangle,
+  unauthorized_access: UserX,
+  zone_breach: Shield,
 };
 
 const alertColors = {
@@ -40,8 +42,8 @@ export default function AlertsPanel() {
     return (
       <Card className="bg-card border-border">
         <CardHeader>
-          <CardTitle>Recent Alerts</CardTitle>
-          <p className="text-muted-foreground text-sm">Latest security and operational alerts</p>
+          <CardTitle>Recent Security Alerts</CardTitle>
+          <p className="text-muted-foreground text-sm">Latest security incidents and access violations</p>
         </CardHeader>
         <CardContent>
           <div className="space-y-4">
@@ -67,8 +69,8 @@ export default function AlertsPanel() {
   return (
     <Card className="bg-card border-border">
       <CardHeader>
-        <CardTitle>Recent Alerts</CardTitle>
-        <p className="text-muted-foreground text-sm">Latest security and operational alerts</p>
+        <CardTitle>Recent Security Alerts</CardTitle>
+        <p className="text-muted-foreground text-sm">Latest security incidents and access violations</p>
       </CardHeader>
       <CardContent>
         <div className="space-y-4">
@@ -96,21 +98,21 @@ export default function AlertsPanel() {
                   </div>
                 </div>
                 <Button variant="ghost" size="sm" className="text-primary hover:text-primary/80">
-                  View Details
+                  Investigate
                 </Button>
               </div>
             );
           })}
           {recentAlerts.length === 0 && (
             <div className="text-center py-8 text-muted-foreground">
-              <AlertTriangle size={48} className="mx-auto mb-2 opacity-50" />
-              <p>No recent alerts</p>
+              <Shield size={48} className="mx-auto mb-2 opacity-50" />
+              <p>No recent security alerts</p>
             </div>
           )}
         </div>
         <div className="mt-6 text-center">
           <Button variant="ghost" className="text-primary hover:text-primary/80">
-            View All Alerts
+            View All Security Alerts
           </Button>
         </div>
       </CardContent>

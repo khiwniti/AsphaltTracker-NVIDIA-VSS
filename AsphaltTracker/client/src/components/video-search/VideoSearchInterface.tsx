@@ -73,16 +73,16 @@ export const VideoSearchInterface: React.FC = () => {
   const mockResults: VideoResult[] = [
     {
       id: '1',
-      filename: 'paving_operation_morning.mp4',
+      filename: 'server_room_entrance_morning.mp4',
       thumbnail: '/api/thumbnails/1.jpg',
       duration: 1800, // 30 minutes
       timestamp: new Date('2024-01-15T09:30:00'),
       cameraId: 'CAM-001',
       location: 'Section A - Main Road',
-      summary: 'Asphalt paving operation with road roller compaction. Workers wearing proper PPE. Quality inspection performed.',
-      tags: ['paving', 'road_roller', 'quality_inspection', 'ppe_compliant'],
+      summary: 'Server room access monitoring. Contractors wearing proper PPE and badges. Access compliance verified.',
+      tags: ['access_control', 'badge_verification', 'compliance_check', 'ppe_compliant'],
       confidence: 0.92,
-      activities: ['paving', 'rolling', 'quality_inspection'],
+      activities: ['access_monitoring', 'maintenance_work', 'compliance_check'],
       safetyEvents: [],
       progressMetrics: {
         completionPercentage: 25.5,
@@ -178,7 +178,7 @@ export const VideoSearchInterface: React.FC = () => {
       {/* Header */}
       <div>
         <h1 className="text-3xl font-bold">AI Video Search</h1>
-        <p className="text-muted-foreground">Search construction videos using natural language powered by NVIDIA VSS</p>
+        <p className="text-muted-foreground">Search security footage using natural language powered by NVIDIA VSS</p>
       </div>
 
       {/* Search Interface */}
@@ -195,7 +195,7 @@ export const VideoSearchInterface: React.FC = () => {
         <CardContent className="space-y-4">
           <div className="flex space-x-2">
             <Input
-              placeholder="e.g., 'workers without hard hats', 'asphalt paving operations', 'safety violations'"
+              placeholder="e.g., 'unauthorized access', 'contractor maintenance activity', 'security violations'"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               onKeyPress={handleKeyPress}
@@ -221,7 +221,7 @@ export const VideoSearchInterface: React.FC = () => {
             <span className="text-sm text-muted-foreground">Quick searches:</span>
             {[
               'safety violations',
-              'paving operations',
+              'access violations',
               'equipment maintenance',
               'quality inspections',
               'material delivery'
@@ -287,7 +287,7 @@ export const VideoSearchInterface: React.FC = () => {
                 </SelectTrigger>
                 <SelectContent>
                   <SelectItem value="all">All Activities</SelectItem>
-                  <SelectItem value="paving">Paving</SelectItem>
+                  <SelectItem value="access_control">Access Control</SelectItem>
                   <SelectItem value="rolling">Rolling</SelectItem>
                   <SelectItem value="delivery">Material Delivery</SelectItem>
                   <SelectItem value="inspection">Quality Inspection</SelectItem>
@@ -450,7 +450,7 @@ export const VideoSearchInterface: React.FC = () => {
                 <Search className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
                 <h3 className="text-lg font-medium mb-2">Start Your Search</h3>
                 <p className="text-muted-foreground">
-                  Enter a search query to find construction videos using AI-powered semantic search.
+                  Enter a search query to find security footage using AI-powered semantic search.
                 </p>
               </CardContent>
             </Card>

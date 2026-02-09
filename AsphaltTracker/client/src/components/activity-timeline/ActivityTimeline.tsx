@@ -1,5 +1,5 @@
 // Real-time Activity Timeline Component
-// Displays chronological view of construction activities with AI insights
+// Displays chronological view of security activities with AI insights
 
 import React, { useState, useEffect, useRef } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -84,10 +84,10 @@ export const ActivityTimeline: React.FC = () => {
     const eventTypes = [
       {
         type: 'activity' as const,
-        categories: ['paving', 'rolling', 'material_delivery', 'quality_inspection'],
+        categories: ['access_monitoring', 'patrol', 'maintenance_delivery', 'compliance_audit'],
         titles: [
-          'Asphalt paving operation started',
-          'Road roller compaction in progress',
+          'Contractor access to server room initiated',
+          'Security patrol sweep in progress',
           'Material delivery completed',
           'Quality inspection performed'
         ]
@@ -141,7 +141,7 @@ export const ActivityTimeline: React.FC = () => {
       severity: selectedType.type === 'safety' ? (['low', 'medium', 'high'] as const)[Math.floor(Math.random() * 3)] : undefined,
       status: (['active', 'completed', 'alert'] as const)[Math.floor(Math.random() * 3)],
       metadata: {
-        equipment: ['Asphalt Paver', 'Road Roller'][Math.floor(Math.random() * 2)] ? ['Asphalt Paver'] : undefined,
+        equipment: ['Access Terminal', 'PTZ Camera'][Math.floor(Math.random() * 2)] ? ['Access Terminal'] : undefined,
         personnel: Math.floor(Math.random() * 8) + 2,
         duration: Math.floor(Math.random() * 120) + 30,
         progress: Math.floor(Math.random() * 100),
@@ -230,7 +230,7 @@ export const ActivityTimeline: React.FC = () => {
       <div className="flex items-center justify-between">
         <div>
           <h2 className="text-2xl font-bold">Activity Timeline</h2>
-          <p className="text-muted-foreground">Real-time construction activities powered by AI</p>
+          <p className="text-muted-foreground">Real-time security activities powered by AI</p>
         </div>
         <div className="flex items-center space-x-2">
           <Button

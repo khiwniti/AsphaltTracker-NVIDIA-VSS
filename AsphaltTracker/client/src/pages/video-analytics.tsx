@@ -75,7 +75,7 @@ export default function VideoAnalytics() {
       // Create FormData for file upload
       const formData = new FormData();
       formData.append('video', file);
-      formData.append('prompt', 'Analyze this construction site video for equipment, workers, safety compliance, and activities. Provide detailed insights about safety violations, equipment usage, and work progress.');
+      formData.append('prompt', 'Analyze this security footage for personnel activity, access compliance, restricted area breaches, and contractor work verification. Provide detailed insights about unauthorized access, PPE compliance, and work order progress.');
       formData.append('confidence', '0.8');
       formData.append('analysisTypes', JSON.stringify(['object_detection', 'safety_analysis', 'activity_recognition']));
 
@@ -166,7 +166,7 @@ export default function VideoAnalytics() {
 
     return insights.length > 0 
       ? `AI Analysis Results: ${insights.join('. ')}.`
-      : 'Construction site activity analyzed with AI-powered insights.';
+      : 'Security footage analyzed with AI-powered threat detection.';
   };
 
   const extractTagsFromAnalysis = (analysis: any, objects: any[]): string[] => {
@@ -192,7 +192,7 @@ export default function VideoAnalytics() {
       }
       
       tags.add('ai-analyzed');
-      tags.add('construction');
+      tags.add('security');
     }
     
     return Array.from(tags).slice(0, 8); // Limit to 8 tags
@@ -442,7 +442,7 @@ export default function VideoAnalytics() {
               <div className="space-y-4">
                 <div className="flex gap-2">
                   <Input
-                    placeholder="e.g., 'Show me videos with safety violations' or 'Find asphalt paving operations'"
+                    placeholder="e.g., 'Show me unauthorized access events' or 'Find contractor activity in server room'"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     onKeyPress={(e) => e.key === 'Enter' && performNVIDIASearch(searchQuery)}
@@ -475,11 +475,11 @@ export default function VideoAnalytics() {
                     variant="outline" 
                     className="cursor-pointer hover:bg-gray-100"
                     onClick={() => {
-                      setSearchQuery("asphalt paving and road construction");
-                      performNVIDIASearch("asphalt paving and road construction");
+                      setSearchQuery("unauthorized access and restricted area breach");
+                      performNVIDIASearch("unauthorized access and restricted area breach");
                     }}
                   >
-                    Paving Operations
+                    Access Violations
                   </Badge>
                   <Badge 
                     variant="outline" 
@@ -495,11 +495,11 @@ export default function VideoAnalytics() {
                     variant="outline" 
                     className="cursor-pointer hover:bg-gray-100"
                     onClick={() => {
-                      setSearchQuery("worker activity and construction progress");
-                      performNVIDIASearch("worker activity and construction progress");
+                      setSearchQuery("contractor activity and maintenance verification");
+                      performNVIDIASearch("contractor activity and maintenance verification");
                     }}
                   >
-                    Worker Activity
+                    Contractor Activity
                   </Badge>
                 </div>
               </div>

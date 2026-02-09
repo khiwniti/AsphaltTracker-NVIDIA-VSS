@@ -328,7 +328,7 @@ export default function StreamingDashboard() {
       {/* Main Content */}
       <Tabs defaultValue="trucks" className="w-full">
         <TabsList className="grid w-full grid-cols-3">
-          <TabsTrigger value="trucks">Truck Streams</TabsTrigger>
+          <TabsTrigger value="trucks">Zone Streams</TabsTrigger>
           <TabsTrigger value="monitor">Live Monitor</TabsTrigger>
           <TabsTrigger value="analytics">Analytics</TabsTrigger>
         </TabsList>
@@ -341,7 +341,7 @@ export default function StreamingDashboard() {
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
                   <Truck className="h-5 w-5" />
-                  Truck Stream Groups ({streamGroups.length})
+                  Zone Stream Groups ({streamGroups.length})
                 </CardTitle>
               </CardHeader>
               <CardContent>

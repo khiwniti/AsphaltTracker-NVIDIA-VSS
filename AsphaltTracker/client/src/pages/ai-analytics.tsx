@@ -1,4 +1,4 @@
-// Enhanced AI Analytics Page for AsphaltTracker
+// Enhanced AI Analytics Page for SecureWatch
 // Combines all AI-powered features in a comprehensive dashboard
 
 import React from 'react';
@@ -31,9 +31,9 @@ export default function AIAnalytics() {
             <Brain className="h-6 w-6 text-blue-600" />
           </div>
           <div>
-            <h1 className="text-3xl font-bold">AI-Powered Analytics</h1>
+            <h1 className="text-3xl font-bold">AI Security Analytics</h1>
             <p className="text-muted-foreground">
-              Advanced construction monitoring powered by NVIDIA VSS and AI models
+              AI-powered data center security analysis with NVIDIA VSS
             </p>
           </div>
         </div>
@@ -206,40 +206,40 @@ export default function AIAnalytics() {
                   <div className="p-3 bg-green-50 border border-green-200 rounded-lg">
                     <div className="flex items-center space-x-2 mb-2">
                       <CheckCircle className="h-4 w-4 text-green-600" />
-                      <span className="text-sm font-medium text-green-800">Safety Compliance</span>
+                      <span className="text-sm font-medium text-green-800">Access Compliance</span>
                     </div>
                     <p className="text-sm text-green-700">
-                      PPE compliance rate increased by 12% this week. All workers properly equipped in active zones.
+                      Access compliance rate increased by 12% this week. All contractors properly badged in restricted zones.
                     </p>
                   </div>
                   
                   <div className="p-3 bg-blue-50 border border-blue-200 rounded-lg">
                     <div className="flex items-center space-x-2 mb-2">
                       <TrendingUp className="h-4 w-4 text-blue-600" />
-                      <span className="text-sm font-medium text-blue-800">Productivity Trend</span>
+                      <span className="text-sm font-medium text-blue-800">Outsource Activity</span>
                     </div>
                     <p className="text-sm text-blue-700">
-                      Paving operations 15% faster than planned schedule. Quality metrics remain above target.
+                      Maintenance tasks 15% ahead of schedule. Work order completion rate above target.
                     </p>
                   </div>
                   
                   <div className="p-3 bg-yellow-50 border border-yellow-200 rounded-lg">
                     <div className="flex items-center space-x-2 mb-2">
                       <AlertTriangle className="h-4 w-4 text-yellow-600" />
-                      <span className="text-sm font-medium text-yellow-800">Equipment Alert</span>
+                      <span className="text-sm font-medium text-yellow-800">Security Alert</span>
                     </div>
                     <p className="text-sm text-yellow-700">
-                      Road roller #3 showing signs of reduced efficiency. Maintenance recommended within 48 hours.
+                      Camera #3 in Server Room B showing intermittent signal. Maintenance recommended within 48 hours.
                     </p>
                   </div>
                   
                   <div className="p-3 bg-purple-50 border border-purple-200 rounded-lg">
                     <div className="flex items-center space-x-2 mb-2">
                       <Eye className="h-4 w-4 text-purple-600" />
-                      <span className="text-sm font-medium text-purple-800">Quality Insight</span>
+                      <span className="text-sm font-medium text-purple-800">Access Pattern</span>
                     </div>
                     <p className="text-sm text-purple-700">
-                      Section A shows optimal compaction patterns. Temperature control excellent throughout process.
+                      Unusual after-hours access detected in Building C. Pattern analysis suggests authorized maintenance window.
                     </p>
                   </div>
                 </div>

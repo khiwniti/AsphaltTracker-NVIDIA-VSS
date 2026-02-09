@@ -79,8 +79,8 @@ export default function SafetyMonitoring() {
           id: "alert_001",
           type: "ppe_violation",
           severity: "high",
-          description: "Worker without hard hat detected in active construction zone",
-          location: "Zone A - Section 3",
+          description: "Unauthorized person detected in restricted server room",
+          location: "Server Room A - Rack 3",
           timestamp: new Date(Date.now() - 300000).toISOString(),
           cameraId: "CAM_001",
           confidence: 0.94,
@@ -90,8 +90,8 @@ export default function SafetyMonitoring() {
           id: "alert_002",
           type: "unsafe_behavior",
           severity: "medium",
-          description: "Worker too close to moving equipment",
-          location: "Zone B - Section 1",
+          description: "Contractor accessing non-authorized equipment rack",
+          location: "Cooling Plant - Section 1",
           timestamp: new Date(Date.now() - 600000).toISOString(),
           cameraId: "CAM_003",
           confidence: 0.87,
@@ -101,8 +101,8 @@ export default function SafetyMonitoring() {
           id: "alert_003",
           type: "restricted_area",
           severity: "critical",
-          description: "Unauthorized personnel in restricted area",
-          location: "Zone C - Equipment Storage",
+          description: "Unregistered individual in power distribution area",
+          location: "Power Room - UPS Area",
           timestamp: new Date(Date.now() - 900000).toISOString(),
           cameraId: "CAM_005",
           confidence: 0.91,
@@ -184,9 +184,9 @@ export default function SafetyMonitoring() {
     <div className="flex-1 space-y-4 p-4 md:p-8 pt-6">
       <div className="flex items-center justify-between space-y-2">
         <div>
-          <h2 className="text-3xl font-bold tracking-tight">Safety Monitoring</h2>
+          <h2 className="text-3xl font-bold tracking-tight">Security Compliance</h2>
           <p className="text-muted-foreground">
-            Real-time AI-powered safety compliance monitoring
+            Real-time AI-powered security & access compliance monitoring
           </p>
         </div>
         <div className="flex items-center space-x-2">
@@ -207,7 +207,7 @@ export default function SafetyMonitoring() {
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Overall Safety Score</CardTitle>
+            <CardTitle className="text-sm font-medium">Overall Security Score</CardTitle>
             <Shield className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
@@ -218,7 +218,7 @@ export default function SafetyMonitoring() {
 
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">PPE Compliance</CardTitle>
+            <CardTitle className="text-sm font-medium">Access Compliance</CardTitle>
             <HardHat className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
@@ -229,7 +229,7 @@ export default function SafetyMonitoring() {
 
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Active Workers</CardTitle>
+            <CardTitle className="text-sm font-medium">Active Contractors</CardTitle>
             <Users className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
@@ -242,7 +242,7 @@ export default function SafetyMonitoring() {
 
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Active Incidents</CardTitle>
+            <CardTitle className="text-sm font-medium">Security Incidents</CardTitle>
             <AlertTriangle className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
@@ -267,9 +267,9 @@ export default function SafetyMonitoring() {
       {/* Safety Alerts and Details */}
       <Tabs defaultValue="alerts" className="space-y-4">
         <TabsList>
-          <TabsTrigger value="alerts">Safety Alerts</TabsTrigger>
+          <TabsTrigger value="alerts">Security Alerts</TabsTrigger>
           <TabsTrigger value="analytics">Analytics</TabsTrigger>
-          <TabsTrigger value="compliance">Compliance Report</TabsTrigger>
+          <TabsTrigger value="compliance">Access Compliance Report</TabsTrigger>
         </TabsList>
 
         <TabsContent value="alerts" className="space-y-4">
@@ -277,7 +277,7 @@ export default function SafetyMonitoring() {
             {/* Alerts List */}
             <Card>
               <CardHeader>
-                <CardTitle>Recent Safety Alerts</CardTitle>
+                <CardTitle>Recent Security Alerts</CardTitle>
                 <CardDescription>
                   AI-detected safety violations and incidents
                 </CardDescription>
@@ -410,7 +410,7 @@ export default function SafetyMonitoring() {
                 ) : (
                   <div className="text-center text-muted-foreground py-8">
                     <AlertTriangle className="h-12 w-12 mx-auto mb-4 opacity-50" />
-                    <p>Select a safety alert to view detailed information</p>
+                    <p>Select a security alert to view detailed information</p>
                   </div>
                 )}
               </CardContent>
@@ -421,7 +421,7 @@ export default function SafetyMonitoring() {
         <TabsContent value="analytics" className="space-y-4">
           <Card>
             <CardHeader>
-              <CardTitle>Safety Analytics</CardTitle>
+              <CardTitle>Security Analytics</CardTitle>
               <CardDescription>
                 Trends and insights from AI-powered safety monitoring
               </CardDescription>
@@ -429,7 +429,7 @@ export default function SafetyMonitoring() {
             <CardContent>
               <div className="text-center text-muted-foreground py-8">
                 <Activity className="h-12 w-12 mx-auto mb-4 opacity-50" />
-                <p>Safety analytics dashboard coming soon</p>
+                <p>Security analytics dashboard coming soon</p>
                 <p className="text-sm">Real-time trends, patterns, and predictive insights</p>
               </div>
             </CardContent>
@@ -441,7 +441,7 @@ export default function SafetyMonitoring() {
             <CardHeader>
               <CardTitle>Compliance Report</CardTitle>
               <CardDescription>
-                Safety compliance metrics and regulatory reporting
+                Access compliance metrics and regulatory reporting
               </CardDescription>
             </CardHeader>
             <CardContent>

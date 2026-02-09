@@ -16,7 +16,7 @@ export default function Dashboard() {
     if (lastMessage) {
       if (lastMessage.type === 'alert_created') {
         toast({
-          title: "New Alert",
+          title: "Security Alert",
           description: `${lastMessage.data.title}: ${lastMessage.data.description}`,
           variant: lastMessage.data.severity === 'critical' ? 'destructive' : 'default',
         });
@@ -26,21 +26,21 @@ export default function Dashboard() {
 
   return (
     <div className="min-h-screen bg-background">
-      <Header 
-        title="Fleet Dashboard" 
-        subtitle="Real-time monitoring of truck fleet"
+      <Header
+        title="Security Operations Center"
+        subtitle="Data Center CCTV Monitoring & Outsource Activity Management"
       />
-      
+
       <div className="p-6 space-y-6">
         <KPICards />
-        
+
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           <LiveMap />
           <CCTVGrid />
         </div>
-        
+
         <FleetGrid />
-        
+
         <AlertsPanel />
       </div>
     </div>

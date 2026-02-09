@@ -1,38 +1,37 @@
 import { Link, useLocation } from "wouter";
 import { cn } from "@/lib/utils";
 import {
-  Truck,
+  Shield,
   MapPin,
   Video,
   Users,
   Building,
-  Shield,
   TrendingUp,
   AlertTriangle,
   Brain,
-  Navigation,
   Search,
   Activity,
   Eye,
-  Zap
+  Zap,
+  ClipboardList,
+  Lock,
+  MonitorCheck
 } from "lucide-react";
 
 const navigation = [
-  { name: "Dashboard", href: "/", icon: TrendingUp },
-  { name: "Live Monitoring", href: "/live-monitoring", icon: Video },
+  { name: "Operations Center", href: "/", icon: MonitorCheck },
+  { name: "Live Monitoring", href: "/live-monitoring", icon: Video, badge: "Live" },
+  { name: "CCTV Cameras", href: "/cctv-monitor", icon: Eye },
   { name: "AI Analytics", href: "/ai-analytics", icon: Brain, badge: "AI" },
-  { name: "Video Search", href: "/video-search", icon: Search },
+  { name: "Video Search", href: "/video-analytics", icon: Search },
+  { name: "Security Zones", href: "/security-zones", icon: Lock },
+  { name: "Contractors", href: "/contractors", icon: Users },
+  { name: "Work Orders", href: "/work-orders", icon: ClipboardList },
+  { name: "Outsource Companies", href: "/vendors", icon: Building },
+  { name: "Security Compliance", href: "/safety-monitoring", icon: Shield, badge: "Live" },
   { name: "Activity Timeline", href: "/activity-timeline", icon: Activity },
-  { name: "GPS Tracking", href: "/gps-tracking", icon: Navigation },
-  { name: "Live Tracking", href: "/live-tracking", icon: MapPin },
-  { name: "CCTV Monitor", href: "/cctv-monitor", icon: Eye },
-  { name: "Video Analytics", href: "/video-analytics", icon: Video },
-  { name: "Safety Monitoring", href: "/safety-monitoring", icon: Shield, badge: "Live" },
-  { name: "Drivers", href: "/drivers", icon: Users },
-  { name: "Vendors", href: "/vendors", icon: Building },
-  { name: "Geofences", href: "/geofences", icon: Shield },
+  { name: "Security Alerts", href: "/alerts", icon: AlertTriangle },
   { name: "Analytics", href: "/analytics", icon: TrendingUp },
-  { name: "Alerts", href: "/alerts", icon: AlertTriangle },
 ];
 
 export default function Sidebar() {
@@ -43,14 +42,14 @@ export default function Sidebar() {
       <div className="p-6">
         <div className="flex items-center space-x-3 mb-8">
           <div className="w-10 h-10 bg-primary rounded-lg flex items-center justify-center">
-            <Truck className="text-primary-foreground" size={20} />
+            <Shield className="text-primary-foreground" size={20} />
           </div>
           <div>
-            <h1 className="text-xl font-semibold">AsphaltTracker</h1>
-            <p className="text-muted-foreground text-sm">AI-Powered Monitoring</p>
+            <h1 className="text-xl font-semibold">SecureWatch</h1>
+            <p className="text-muted-foreground text-sm">DC Security Platform</p>
           </div>
         </div>
-        
+
         <ul className="space-y-2">
           {navigation.map((item) => {
             const isActive = location === item.href;

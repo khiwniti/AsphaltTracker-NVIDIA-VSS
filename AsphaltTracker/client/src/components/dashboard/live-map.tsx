@@ -45,7 +45,7 @@ export default function LiveMap() {
     const initializeMap = () => {
       if (!mapRef.current || mapInstance.current) return;
 
-      mapInstance.current = window.L.map(mapRef.current).setView([40.7128, -74.0060], 10);
+      mapInstance.current = window.L.map(mapRef.current).setView([13.7563, 100.5018], 14);
 
       window.L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
         attribution: '© OpenStreetMap contributors'
@@ -94,8 +94,8 @@ export default function LiveMap() {
           <div class="p-3 bg-gray-800 text-white rounded-lg">
             <h4 class="font-semibold">${truck.truckNumber}</h4>
             <p class="text-sm text-gray-400">Status: ${truck.status}</p>
-            <p class="text-sm text-gray-400">Speed: ${truck.speed || 0} mph</p>
-            <p class="text-sm text-gray-400">KPI: ${truck.kpiScore || 0}%</p>
+            <p class="text-sm text-gray-400">Zone: ${truck.location || 'Unassigned'}</p>
+            <p class="text-sm text-gray-400">Compliance: ${truck.kpiScore || 0}%</p>
           </div>
         `);
 
@@ -137,8 +137,8 @@ export default function LiveMap() {
     return (
       <Card className="bg-card border-border">
         <CardHeader>
-          <CardTitle>Live Truck Tracking</CardTitle>
-          <p className="text-muted-foreground text-sm">Real-time GPS locations with geofences</p>
+          <CardTitle>Data Center Facility Map</CardTitle>
+          <p className="text-muted-foreground text-sm">Security zones and camera locations</p>
         </CardHeader>
         <CardContent>
           <Skeleton className="h-96 w-full rounded-lg" />
@@ -150,8 +150,8 @@ export default function LiveMap() {
   return (
     <Card className="bg-card border-border">
       <CardHeader>
-        <CardTitle>Live Truck Tracking</CardTitle>
-        <p className="text-muted-foreground text-sm">Real-time GPS locations with geofences</p>
+        <CardTitle>Data Center Facility Map</CardTitle>
+        <p className="text-muted-foreground text-sm">Security zones and camera locations</p>
       </CardHeader>
       <CardContent>
         <div ref={mapRef} className="h-96 rounded-lg bg-muted" />

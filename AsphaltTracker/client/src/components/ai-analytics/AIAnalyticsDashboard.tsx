@@ -1,5 +1,5 @@
-// Enhanced AI Analytics Dashboard for AsphaltTracker
-// Real-time AI-powered construction monitoring and analytics
+// Enhanced AI Analytics Dashboard for SecureWatch
+// Real-time AI-powered security monitoring and analytics
 
 import React, { useState, useEffect } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -47,7 +47,7 @@ interface SafetyAlert {
 interface ProgressMetrics {
   completionPercentage: number;
   areaCompleted: number;
-  pavingSpeed: number;
+  accessEvents: number;
   qualityScore: number;
   efficiency: number;
   productivity: number;
@@ -70,7 +70,7 @@ export const AIAnalyticsDashboard: React.FC = () => {
     progress: {
       completionPercentage: 0,
       areaCompleted: 0,
-      pavingSpeed: 0,
+      accessEvents: 0,
       qualityScore: 0,
       efficiency: 0,
       productivity: 0
@@ -163,17 +163,17 @@ export const AIAnalyticsDashboard: React.FC = () => {
 
   // Mock data for charts
   const activityTrendData = [
-    { time: '09:00', paving: 12, rolling: 8, inspection: 3 },
-    { time: '10:00', paving: 15, rolling: 12, inspection: 5 },
-    { time: '11:00', paving: 18, rolling: 15, inspection: 4 },
-    { time: '12:00', paving: 10, rolling: 8, inspection: 2 },
-    { time: '13:00', paving: 20, rolling: 18, inspection: 6 },
-    { time: '14:00', paving: 22, rolling: 20, inspection: 7 },
+    { time: '09:00', access: 12, patrol: 8, audit: 3 },
+    { time: '10:00', access: 15, patrol: 12, audit: 5 },
+    { time: '11:00', access: 18, patrol: 15, audit: 4 },
+    { time: '12:00', access: 10, patrol: 8, audit: 2 },
+    { time: '13:00', access: 20, patrol: 18, audit: 6 },
+    { time: '14:00', access: 22, patrol: 20, audit: 7 },
   ];
 
   const equipmentUtilizationData = [
-    { name: 'Asphalt Paver', value: 85, color: '#8884d8' },
-    { name: 'Road Roller', value: 92, color: '#82ca9d' },
+    { name: 'Access Gate', value: 85, color: '#8884d8' },
+    { name: 'PTZ Camera', value: 92, color: '#82ca9d' },
     { name: 'Dump Truck', value: 78, color: '#ffc658' },
     { name: 'Excavator', value: 65, color: '#ff7300' },
   ];
@@ -191,7 +191,7 @@ export const AIAnalyticsDashboard: React.FC = () => {
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-3xl font-bold">AI Analytics Dashboard</h1>
-          <p className="text-muted-foreground">Real-time construction monitoring with NVIDIA AI</p>
+          <p className="text-muted-foreground">Real-time security monitoring with NVIDIA AI</p>
         </div>
         <div className="flex items-center space-x-2">
           <div className={`w-3 h-3 rounded-full ${isConnected ? 'bg-green-500' : 'bg-red-500'}`} />
@@ -268,7 +268,7 @@ export const AIAnalyticsDashboard: React.FC = () => {
             <Card>
               <CardHeader>
                 <CardTitle>Activity Trends</CardTitle>
-                <CardDescription>Real-time construction activities detected by AI</CardDescription>
+                <CardDescription>Real-time security activities detected by AI</CardDescription>
               </CardHeader>
               <CardContent>
                 <ResponsiveContainer width="100%" height={300}>
@@ -277,9 +277,9 @@ export const AIAnalyticsDashboard: React.FC = () => {
                     <XAxis dataKey="time" />
                     <YAxis />
                     <Tooltip />
-                    <Line type="monotone" dataKey="paving" stroke="#8884d8" strokeWidth={2} />
-                    <Line type="monotone" dataKey="rolling" stroke="#82ca9d" strokeWidth={2} />
-                    <Line type="monotone" dataKey="inspection" stroke="#ffc658" strokeWidth={2} />
+                    <Line type="monotone" dataKey="access" stroke="#8884d8" strokeWidth={2} />
+                    <Line type="monotone" dataKey="patrol" stroke="#82ca9d" strokeWidth={2} />
+                    <Line type="monotone" dataKey="audit" stroke="#ffc658" strokeWidth={2} />
                   </LineChart>
                 </ResponsiveContainer>
               </CardContent>
@@ -339,7 +339,7 @@ export const AIAnalyticsDashboard: React.FC = () => {
           <Card>
             <CardHeader>
               <CardTitle>Real-time Activities</CardTitle>
-              <CardDescription>Live feed of AI-detected construction activities</CardDescription>
+              <CardDescription>Live feed of AI-detected security activities</CardDescription>
             </CardHeader>
             <CardContent>
               <div className="space-y-2 max-h-96 overflow-y-auto">
@@ -439,12 +439,12 @@ export const AIAnalyticsDashboard: React.FC = () => {
 
             <Card>
               <CardHeader>
-                <CardTitle>Paving Speed</CardTitle>
+                <CardTitle>Access Events</CardTitle>
               </CardHeader>
               <CardContent>
                 <div className="text-center">
                   <div className="text-4xl font-bold mb-2">
-                    {realtimeData.progress.pavingSpeed.toFixed(1)}
+                    {realtimeData.progress.accessEvents.toFixed(1)}
                   </div>
                   <p className="text-sm text-muted-foreground">m²/hour</p>
                 </div>

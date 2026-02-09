@@ -36,8 +36,8 @@ export default function Vendors() {
     return (
       <div className="min-h-screen bg-background">
         <Header 
-          title="Vendors" 
-          subtitle="Manage external service providers and API integrations"
+          title="Outsource Companies"
+          subtitle="Manage outsource service providers and contractor companies"
         />
         <div className="p-6">
           <div className="flex justify-between items-center mb-6">
@@ -61,8 +61,8 @@ export default function Vendors() {
   return (
     <div className="min-h-screen bg-background">
       <Header 
-        title="Vendors" 
-        subtitle="Manage external service providers and API integrations"
+        title="Outsource Companies"
+        subtitle="Manage outsource service providers and contractor companies"
       />
       
       <div className="p-6 space-y-6">
@@ -72,7 +72,7 @@ export default function Vendors() {
               <div className="flex items-center space-x-2">
                 <Building className="text-primary" size={20} />
                 <div>
-                  <p className="text-sm text-muted-foreground">Total Vendors</p>
+                  <p className="text-sm text-muted-foreground">Total Companies</p>
                   <p className="text-2xl font-bold">{totalVendors}</p>
                 </div>
               </div>
@@ -84,7 +84,7 @@ export default function Vendors() {
               <div className="flex items-center space-x-2">
                 <Building className="text-green-500" size={20} />
                 <div>
-                  <p className="text-sm text-muted-foreground">Active Vendors</p>
+                  <p className="text-sm text-muted-foreground">Active Companies</p>
                   <p className="text-2xl font-bold text-green-500">{activeVendors}</p>
                 </div>
               </div>
@@ -96,7 +96,7 @@ export default function Vendors() {
               <div className="flex items-center space-x-2">
                 <Truck className="text-blue-500" size={20} />
                 <div>
-                  <p className="text-sm text-muted-foreground">Total Trucks</p>
+                  <p className="text-sm text-muted-foreground">Total Contractors</p>
                   <p className="text-2xl font-bold text-blue-500">{totalTrucks}</p>
                 </div>
               </div>
@@ -108,7 +108,7 @@ export default function Vendors() {
               <div className="flex items-center space-x-2">
                 <Globe className="text-orange-500" size={20} />
                 <div>
-                  <p className="text-sm text-muted-foreground">API Integrations</p>
+                  <p className="text-sm text-muted-foreground">Active Contracts</p>
                   <p className="text-2xl font-bold text-orange-500">{activeVendors}</p>
                 </div>
               </div>
@@ -120,7 +120,7 @@ export default function Vendors() {
           <div className="relative w-64">
             <Input
               type="text"
-              placeholder="Search vendors..."
+              placeholder="Search companies..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               className="pl-10"
@@ -130,7 +130,7 @@ export default function Vendors() {
           
           <Button>
             <Plus size={16} className="mr-2" />
-            Add Vendor
+            Add Company
           </Button>
         </div>
 
@@ -157,11 +157,11 @@ export default function Vendors() {
               <CardContent className="space-y-4">
                 <div className="grid grid-cols-2 gap-4">
                   <div>
-                    <p className="text-sm text-muted-foreground">Trucks</p>
+                    <p className="text-sm text-muted-foreground">Contractors</p>
                     <p className="text-lg font-semibold">{vendor.trucksCount || 0}</p>
                   </div>
                   <div>
-                    <p className="text-sm text-muted-foreground">API Status</p>
+                    <p className="text-sm text-muted-foreground">Contract Status</p>
                     <div className="flex items-center space-x-1">
                       <div className={`w-2 h-2 rounded-full ${vendor.status === 'active' ? 'bg-green-500' : 'bg-red-500'}`} />
                       <span className="text-sm">{vendor.status === 'active' ? 'Connected' : 'Disconnected'}</span>
@@ -212,7 +212,7 @@ export default function Vendors() {
         {filteredVendors.length === 0 && (
           <div className="text-center py-12">
             <Building size={48} className="mx-auto text-muted-foreground mb-4" />
-            <p className="text-muted-foreground">No vendors found</p>
+            <p className="text-muted-foreground">No companies found</p>
           </div>
         )}
       </div>
